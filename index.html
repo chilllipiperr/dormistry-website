@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dormistry | Smart Hostel Living</title>
+    <meta name="description" content="Affordable electronics that keep your dorm organized, cozy, and aesthetic.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Popup -->
+    <div id="offer-popup" class="offer-popup"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:3000; align-items:center; justify-content:center;">
+        <div class="popup-box"
+            style="background:var(--white); padding:3rem; border-radius:30px; text-align:center; position:relative; max-width:450px; margin:0 20px; box-shadow:var(--shadow-hover);">
+            <button onclick="closePopup()"
+                style="position:absolute; top:20px; right:20px; background:none; border:none; font-size:1.5rem; cursor:pointer;"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div style="font-size:3rem; margin-bottom:1rem; color:var(--accent-olive);"><i
+                    class="fa-solid fa-graduation-cap"></i></div>
+            <h2 style="font-size:1.8rem; margin-bottom:10px;">College Special! 🎓</h2>
+            <p style="font-size:1.1rem; color:var(--muted-sage); margin-bottom:1.5rem;">Sign up with your
+                <strong>college ID</strong> and get an <strong>extra 16% off</strong> your first order!</p>
+            <button class="btn primary-btn" style="width:100%;" onclick="closePopup()">Claim My Discount</button>
+        </div>
+    </div>
+
+    <script>
+        function closePopup() {
+            document.getElementById('offer-popup').style.display = 'none';
+        }
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('offer-popup').style.display = 'flex';
+            }, 2000);
+        });
+    </script>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="assets/logo.svg" alt="Dormistry Logo" id="nav-logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#bundles">Bundles</a></li>
+                <li><a href="#vibe-quiz">Vibe Quiz</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items injected by JS -->
+            <p class="empty-cart-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="alert('Checkout functionality coming soon!')">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Your Hostel. <br> But Smarter.</h1>
+                <p>Affordable essentials under ₹3000 for smarter, cozier dorm living.</p>
+                <div class="hero-btns">
+                    <a href="#shop" class="btn primary-btn">Shop Essentials</a>
+                    <a href="#vibe-quiz" class="btn secondary-btn">Find Your Room Vibe</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://i.postimg.cc/431V7QZb/HERO-IMAGE.png" alt="Modern Hostel Desk Setup">
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Carousel -->
+    <section id="shop" class="product-section">
+        <div class="container">
+            <h2 class="section-title">Dorm Essentials</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev" onclick="scrollCarousel(-1)"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div class="carousel" id="product-carousel">
+                    <!-- Products injected by JS -->
+                </div>
+                <button class="carousel-btn next" onclick="scrollCarousel(1)"><i
+                        class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hostel Comfort Section -->
+    <section id="comfort" class="product-section comfort-section" style="background-color: var(--primary-beige);">
+        <div class="container">
+            <h2 class="section-title">Hostel Comfort</h2>
+            <p style="text-align: center; margin-top: -2rem; margin-bottom: 3rem; color: var(--muted-sage);">Simple
+                comfort solutions for everyday dorm living.</p>
+            <div class="comfort-grid" id="comfort-grid">
+                <!-- Comfort products injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Dorm Kits Section -->
+    <section id="bundles" class="bundles-section">
+        <div class="container">
+            <h2 class="section-title">Dorm Kits</h2>
+            <div class="bundles-container">
+                <div class="bundle-card">
+                    <div class="bundle-img" style="width: 150px; height: 150px; border-radius: 15px; overflow: hidden;">
+                        <img src="https://i.postimg.cc/fLTXxSTp/STUDY-KIT.png" alt="Study Kit"
+                            style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="bundle-info" style="flex: 1; margin-left: 2rem;">
+                        <h3>Study Kit</h3>
+                        <p>Late Night Desk Lamp + Back Pillow + Charging Dock</p>
+                    </div>
+                    <div class="bundle-price-action">
+                        <div class="bundle-price">
+                            <span class="price">₹2499</span>
+                            <span class="savings">Save ₹300</span>
+                        </div>
+                        <button class="btn primary-btn" onclick="addBundleToCart('Study Kit', 2499, [1, 11, 5])">Add
+                            Bundle to Cart</button>
+                    </div>
+                </div>
+
+                <div class="bundle-card">
+                    <div class="bundle-img" style="width: 150px; height: 150px; border-radius: 15px; overflow: hidden;">
+                        <img src="https://i.postimg.cc/bvRkD98Z/SLEEP-KIT.png" alt="Sleep Kit"
+                            style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="bundle-info" style="flex: 1; margin-left: 2rem;">
+                        <h3>Sleep Kit</h3>
+                        <p>Essential Comforter + Bedside Lamp + Soft Blanket</p>
+                    </div>
+                    <div class="bundle-price-action">
+                        <div class="bundle-price">
+                            <span class="price">₹2899</span>
+                            <span class="savings">Save ₹450</span>
+                        </div>
+                        <button class="btn primary-btn" onclick="addBundleToCart('Sleep Kit', 2899, [9, 4, 10])">Add
+                            Bundle to Cart</button>
+                    </div>
+                </div>
+
+                <div class="bundle-card">
+                    <div class="bundle-img" style="width: 150px; height: 150px; border-radius: 15px; overflow: hidden;">
+                        <img src="https://i.postimg.cc/1zKwnrPg/STARTER-KIT.png" alt="Starter Kit"
+                            style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="bundle-info" style="flex: 1; margin-left: 2rem;">
+                        <h3>Starter Kit</h3>
+                        <p>Table Fan + Quick Boil Kettle + Bedding Set</p>
+                    </div>
+                    <div class="bundle-price-action">
+                        <div class="bundle-price">
+                            <span class="price">₹2649</span>
+                            <span class="savings">Save ₹350</span>
+                        </div>
+                        <button class="btn primary-btn" onclick="addBundleToCart('Starter Kit', 2649, [3, 2, 8])">Add
+                            Bundle to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Vibe Quiz -->
+    <section id="vibe-quiz" class="quiz-section">
+        <div class="container">
+            <h2 class="section-title">Find Your Dorm Vibe</h2>
+            <div class="quiz-container" id="quiz-container">
+                <div class="quiz-step active" data-step="1">
+                    <h3>Do you study at night or during the day?</h3>
+                    <div class="options">
+                        <button onclick="nextQuizStep('night')">Night Owl 🌙</button>
+                        <button onclick="nextQuizStep('day')">Early Bird ☀️</button>
+                    </div>
+                </div>
+                <div class="quiz-step" data-step="2">
+                    <h3>Minimal or cozy setup?</h3>
+                    <div class="options">
+                        <button onclick="nextQuizStep('minimal')">Minimal & Clean ✨</button>
+                        <button onclick="nextQuizStep('cozy')">Cozy & Warm 🧸</button>
+                    </div>
+                </div>
+                <div class="quiz-step" data-step="3">
+                    <h3>Loud music or soft ambience?</h3>
+                    <div class="options">
+                        <button onclick="nextQuizStep('loud')">Bass Boost 🔊</button>
+                        <button onclick="nextQuizStep('soft')">Chill Lo-Fi 🎧</button>
+                    </div>
+                </div>
+                <div class="quiz-step" data-step="4">
+                    <h3>Small space or shared room?</h3>
+                    <div class="options">
+                        <button onclick="finishQuiz('small')">Small Space 📦</button>
+                        <button onclick="finishQuiz('shared')">Shared Room 👯‍♀️</button>
+                    </div>
+                </div>
+                <div class="quiz-result" id="quiz-result" style="display: none;">
+                    <h3>We recommend: <span id="recommended-bundle">The Starter Pack</span></h3>
+                    <p>Based on your vibe, this bundle is perfect for you!</p>
+                    <div id="bundle-products" class="bundle-products"></div>
+                    <button class="btn primary-btn" onclick="resetQuiz()">Retake Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h2 class="section-title">A Room That Feels Like Yours</h2>
+                <div style="font-size: 1.2rem; line-height: 2; color: var(--secondary-charcoal);">
+                    <p style="margin-bottom: 2rem;">A hostel room is temporary. <br> But it’s where you wake up, study,
+                        rest, and grow.</p>
+                    <p style="margin-bottom: 2rem;">It sees your late-night glances at the clock before exams.<br> It
+                        holds your quiet moments and chaotic ones.</p>
+                    <p style="margin-bottom: 2rem;">Comfort isn’t luxury.<br> It’s what makes a room feel safe.</p>
+                    <p style="font-weight: 600; color: var(--accent-olive);">Dormistry creates thoughtful essentials
+                        that turn shared spaces into personal ones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Gifting Section -->
+    <section class="gifting-section" style="padding: 5rem 0; background-color: var(--white);">
+        <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+            <div class="gift-content">
+                <h2 class="section-title" style="text-align: left;">Moving In. Moving On.</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Moving into a hostel is a big step. Moving out is
+                    even bigger.</p>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem; color: var(--muted-sage);">Whether you’re a parent
+                    sending comfort from home or a friend gifting a starter kit, Dormistry makes transitions easier.</p>
+
+                <div class="gift-options-row" style="display: flex; gap: 2rem; margin-bottom: 2.5rem;">
+                    <div class="gift-opt"><i class="fa-solid fa-gift"></i> Gift Cards</div>
+                    <div class="gift-opt"><i class="fa-solid fa-note-sticky"></i> Gift Notes</div>
+                    <div class="gift-opt"><i class="fa-solid fa-truck-fast"></i> Send as Gift</div>
+                </div>
+
+                <div class="card" style="padding: 1.5rem; border-radius: 20px; background: var(--primary-beige);">
+                    <h4 style="margin-bottom: 1rem;">Send a Gift Note</h4>
+                    <div style="display: flex; gap: 10px; margin-bottom: 1rem;">
+                        <input type="text" placeholder="Add a custom message..."
+                            style="flex: 1; padding: 0.8rem; border-radius: 10px; border: 1px solid #ddd; outline: none;">
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; font-weight: 500;">
+                        <input type="checkbox" id="gift-toggle" style="width: 18px; height: 18px;">
+                        <label for="gift-toggle">Send as personal gift</label>
+                    </div>
+                </div>
+            </div>
+            <div class="gift-visual"
+                style="border-radius: 20px; overflow: hidden; height: 400px; box-shadow: var(--shadow-hover);">
+                <img src="https://i.postimg.cc/1zKwnrPg/STARTER-KIT.png"
+                    style="width:100%; height:100%; object-fit: cover;" alt="Gifting Dormistry">
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Map -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Delivering to Hostels Near You</h2>
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d15229712.19366405!2d73.0853517457723!3d20.840748117961226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sHostels%20in%20Mumbai%2C%20Delhi%2C%20Bangalore%2C%20Pune%2C%20Hyderabad!5e0!3m2!1sen!2sin!4v1707923456789!5m2!1sen!2sin"
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bundles</h4>
+                <ul>
+                    <li><a href="#">Study Setup</a></li>
+                    <li><a href="#">Chill Vibes</a></li>
+                    <li><a href="#">Gamer Den</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Dormistry. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-floating-btn" onclick="toggleChatbot()">
+        <i class="fa-solid fa-robot"></i>
+    </div>
+
+    <div class="chatbot-window" id="chatbot-window">
+        <div class="chatbot-header">
+            <h3>DormiBot 🤖</h3>
+            <button onclick="toggleChatbot()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="message bot">
+                <p>Hi! I'm DormiBot. How can I help you today?</p>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chat-input" placeholder="Ask about products..." onkeypress="handleChatInput(event)">
+            <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Late Night Desk Lamp",
+                category: "Electronics",
+                features: ["Adjustable brightness", "USB powered", "Compact foldable"],
+                price: 1299,
+                image: "https://i.postimg.cc/k4X8xRXT/Lamp.png"
+            },
+            {
+                id: 2,
+                name: "Quick Boil Kettle",
+                category: "Electronics",
+                features: ["Fast boil", "1L capacity", "Auto shut-off"],
+                price: 1899,
+                image: "https://i.postimg.cc/DzcLJPF5/KETTLE.png"
+            },
+            {
+                id: 3,
+                name: "Clip-on Cool Fan",
+                category: "Electronics",
+                features: ["Clip-on design", "Silent motor", "Portable"],
+                price: 949,
+                image: "https://i.postimg.cc/25xhb7mK/TABLE-FAN.png"
+            },
+            {
+                id: 4,
+                name: "Soft Glow Bedside Lamp",
+                category: "Electronics",
+                features: ["Warm light mode", "Touch control", "Soft glow"],
+                price: 1599,
+                image: "https://i.postimg.cc/Jn4JbH42/AURA-NIGHT-BEDSIDE-LAMP.png"
+            },
+            {
+                id: 5,
+                name: "PlugNest Charging Dock",
+                category: "Electronics",
+                features: ["Multi USB ports", "Surge protection", "Compact design"],
+                price: 1149,
+                image: "https://i.postimg.cc/ZRK3rvKj/CHARGING-DOCK.png"
+            },
+            {
+                id: 6,
+                name: "Pocket Bluetooth Speaker",
+                category: "Electronics",
+                features: ["Wireless connectivity", "Long battery life", "Compact bass system"],
+                price: 1999,
+                image: "https://i.postimg.cc/DZysq4yt/BLUETOOTH-SPEAKER.png"
+            },
+            {
+                id: 7,
+                name: "Glow Mirror for Prep",
+                category: "Electronics",
+                features: ["Built-in LED ring", "Rechargeable", "Travel size"],
+                price: 1479,
+                image: "https://i.postimg.cc/4dNtzHN0/LED-MIRROR.png"
+            },
+            {
+                id: 8,
+                name: "Basic Bedding Set",
+                category: "Comfort",
+                features: ["Soft cotton blend", "Breathable fabric"],
+                price: 2499,
+                image: "https://i.postimg.cc/7LN0GnDN/BASIC-BEDDING.png"
+            },
+            {
+                id: 9,
+                name: "Essential Comforter",
+                category: "Comfort",
+                features: ["All-season use", "Lightweight warmth"],
+                price: 2999,
+                image: "https://i.postimg.cc/7LN0GnDN/BASIC-BEDDING.png"
+            },
+            {
+                id: 10,
+                name: "Super Soft Blanket",
+                category: "Comfort",
+                features: ["Extra plush feel", "Machine washable"],
+                price: 1599,
+                image: "https://i.postimg.cc/BvCHLBsK/SOFT-BLANKET.png"
+            },
+            {
+                id: 11,
+                name: "Back Support Pillow",
+                category: "Comfort",
+                features: ["Ergonomic design", "Memory foam"],
+                price: 1749,
+                image: "https://i.postimg.cc/k5yK6v9N/BACK-PILLOW-SUPPORT.png"
+            },
+            {
+                id: 12,
+                name: "Relax Floor Cushion",
+                category: "Comfort",
+                features: ["Durable padding", "Extra seating"],
+                price: 1149,
+                image: "https://i.postimg.cc/LsSj8bdZ/FLOOR-CUSHION.png"
+            },
+            {
+                id: 13,
+                name: "Study Support Pillow",
+                category: "Comfort",
+                features: ["Ideal for bed reading", "Stable support"],
+                price: 1849,
+                image: "https://i.postimg.cc/XvgdGk3F/STUDY-PILLOW-SUPPORT.png"
+            }
+        ];
+
+        // Carousel Logic
+        const carousel = document.getElementById('product-carousel');
+
+        function initCarousel() {
+            if (!carousel) return;
+            carousel.innerHTML = ''; // Clear existing content
+            const comfortGrid = document.getElementById('comfort-grid');
+            if (comfortGrid) comfortGrid.innerHTML = '';
+
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+            <div class="product-img">
+                <img src="${product.image}" alt="${product.name}">
+            </div>
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <ul class="product-features">
+                    ${product.features.map(f => `<li>• ${f}</li>`).join('')}
+                </ul>
+                <div class="product-price-row">
+                    <span class="price">₹${product.price}</span>
+                    <button class="add-btn" onclick="addToCart(${product.id})">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+                if (product.category === 'Electronics') {
+                    carousel.appendChild(card);
+                } else if (product.category === 'Comfort') {
+                    if (comfortGrid) comfortGrid.appendChild(card);
+                }
+            });
+        }
+
+        function addBundleToCart(name, price, itemIds) {
+            const bundle = {
+                id: Date.now(),
+                name: name,
+                price: price,
+                isBundle: true
+            };
+            cart.push(bundle);
+            updateCartUI();
+            toggleCart();
+        }
+
+        function scrollCarousel(direction) {
+            const scrollAmount = 300;
+            carousel.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Cart Logic
+        let cart = [];
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            // Animation for feedback could go here
+            toggleCart();
+        }
+
+        function updateCartUI() {
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartCountEl = document.getElementById('cart-count');
+            const cartTotalEl = document.getElementById('cart-total');
+
+            cartCountEl.innerText = cart.length;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<p class="empty-cart-msg">Your cart is empty.</p>';
+                cartTotalEl.innerText = '₹0';
+                return;
+            }
+
+            cartItemsEl.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const itemEl = document.createElement('div');
+                itemEl.className = 'cart-item';
+                itemEl.innerHTML = `
+            <div>
+                <h4>${item.name}</h4>
+                <span class="price">₹${item.price}</span>
+            </div>
+            <button onclick="removeFromCart(${index})" style="background:none; border:none; color: #999; cursor:pointer;"><i class="fa-solid fa-trash"></i></button>
+        `;
+                cartItemsEl.appendChild(itemEl);
+            });
+
+            cartTotalEl.innerText = `₹${total}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Vibe Quiz Logic
+        let userAnswers = {};
+
+        function nextQuizStep(answer) {
+            // Save answer (mock logic, we really just need to advance)
+            const currentStep = document.querySelector('.quiz-step.active');
+            const nextStep = currentStep.nextElementSibling;
+
+            if (nextStep && nextStep.classList.contains('quiz-step')) {
+                currentStep.classList.remove('active');
+                nextStep.classList.add('active');
+            }
+        }
+
+        function finishQuiz(lastAnswer) {
+            const currentStep = document.querySelector('.quiz-step.active');
+            currentStep.classList.remove('active');
+
+            document.getElementById('quiz-result').style.display = 'block';
+
+            // Simple logic to choose a bundle based on last answer
+            const bundles = {
+                'small': { name: 'Space Saver Bundle', items: ['GlowMini Lamp', 'PlugNest Dock'] },
+                'shared': { name: 'Privacy & Chill Bundle', items: ['AuraNight Lamp', 'EchoMini Speaker'] }
+            };
+
+            // Default match if logic is simple
+            const result = bundles[lastAnswer] || { name: 'The Ultimate Dorm Kit', items: ['SteamLite Kettle', 'BreezeClip Fan'] };
+
+            document.getElementById('recommended-bundle').innerText = result.name;
+            document.getElementById('bundle-products').innerHTML = result.items.map(i => `<div style="background:#eee; padding:10px; border-radius:10px;">${i}</div>`).join('');
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').style.display = 'none';
+            const steps = document.querySelectorAll('.quiz-step');
+            steps.forEach(s => s.classList.remove('active'));
+            steps[0].classList.add('active');
+        }
+
+        // Chatbot Logic
+        function toggleChatbot() {
+            document.getElementById('chatbot-window').classList.toggle('open');
+        }
+
+        function handleChatInput(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            input.value = '';
+
+            // Simulate bot response
+            setTimeout(() => {
+                let response = "I'm not sure about that, but I can help you find affordable electronics!";
+                if (text.toLowerCase().includes('price') || text.toLowerCase().includes('cost')) {
+                    response = "All our products are under ₹500! Very pocket-friendly.";
+                } else if (text.toLowerCase().includes('lamp') || text.toLowerCase().includes('light')) {
+                    response = "We have the GlowMini and AuraNight lamps. Both are great for studying or relaxing.";
+                } else if (text.toLowerCase().includes('fan')) {
+                    response = "The BreezeClip Fan is silent and perfect for hot days.";
+                } else if (text.toLowerCase().includes('hello') || text.toLowerCase().includes('hi')) {
+                    response = "Hello! Looking for something for your room?";
+                }
+
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function addMessage(text, sender) {
+            const container = document.getElementById('chatbot-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+            msgDiv.innerHTML = `<p>${text}</p>`;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initCarousel();
+        });
+    </script>
+</body>
+
+</html>
